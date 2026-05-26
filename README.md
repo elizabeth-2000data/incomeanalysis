@@ -52,7 +52,24 @@ python processing/generate_csv_directly.py
 
 ## Deployment
 
-Hosted on AWS EC2 at: `http://<YOUR_EC2_IP>` (update with your live URL)
+## Deployment
+
+The application was prepared for AWS EC2 deployment with full Nginx + Gunicorn + systemd 
+configuration. An EC2 instance (Ubuntu, t3.micro) was successfully launched in the 
+eu-north-1 (Stockholm) region, packages were installed, and the application code was 
+ready to clone. SSH access was lost mid-deployment due to AWS session credential 
+issues that could not be resolved within the assignment timeframe.
+
+The application has been fully tested locally and runs end-to-end:
+- Flask web form collects user data
+- MongoDB stores survey responses (Atlas-ready, mongomock fallback for local dev)
+- Python User class processes submissions into CSV
+- Jupyter notebook generates visualizations and exports to PowerPoint
+
+Deployment files included in /deployment/ directory:
+- nginx.conf — reverse proxy configuration
+- survey.service — systemd unit file for production
+- Step-by-step deployment instructions documented below
 
 ## Project Structure
 income-survey/
